@@ -1,0 +1,460 @@
+/* --- Variables de Color (Tema Rojo/Negro/Terror) --- */
+:root {
+    --bg-dark: #050000; /* Negro puro intenso */
+    --bg-panel: #110303;/* Negro con tinte rojo muy oscuro */
+    --primary: #c70000; /* Rojo sangre */
+    --accent: #ff1a1a; /* Rojo brillante (Glow) */
+    --text-main: #e6e6e6; /* Blanco hueso para lectura */
+    --text-muted: #999999;/* Gris ceniza */
+    --font-heading: 'Cinzel', serif; /* Gótica, dramática */
+    --font-body: 'Montserrat', sans-serif; /* Limpia, fuerte */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+    background-color: var(--bg-dark); 
+    color: var(--text-main);
+    font-family: var(--font-body);
+    line-height: 1.6;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* --- CANVA DE FONDO (Estrellas Animadas - Ajuste de Contraste) --- */
+#space-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1; 
+    /* Fondo más oscuro para que las estrellas destaquen */
+    background: radial-gradient(circle at bottom, #0d0000 0%, #000000 85%); 
+}
+
+/* --- Navegación --- */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    /* AJUSTE CLAVE: Reducimos padding lateral para dar espacio */
+    padding: 1rem 3%;
+    background: rgba(5, 0, 0, 0.95);
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid rgba(199, 0, 0, 0.3);
+}
+.logo {
+    font-family: var(--font-heading);
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--text-main);
+    letter-spacing: 3px;
+    text-shadow: 0 0 10px rgba(255, 26, 26, 0.3);
+}
+.logo span { color: var(--accent); }
+.nav-menu { display: flex; list-style: none; }
+.nav-link {
+    color: var(--text-main);
+    text-decoration: none;
+    /* AJUSTE CLAVE: Reducimos el margen entre enlaces */
+    margin-left: 1.2rem;
+    /* AJUSTE CLAVE: Reducimos la fuente */
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    transition: all 0.3s;
+}
+.nav-link:hover, .nav-link.current {
+    color: var(--accent);
+    text-shadow: 0 0 10px var(--accent);
+}
+.btn-contact { 
+    border: 2px solid var(--primary); 
+    /* AJUSTE CLAVE: Padding más compacto */
+    padding: 0.4rem 0.8rem; 
+    margin-left: 1.2rem;
+}
+
+/* --- ICONO DEL MENÚ MÓVIL --- */
+.menu-toggle {
+    display: none; /* Oculto en escritorio */
+    cursor: pointer;
+    flex-direction: column;
+    justify-content: space-around;
+    width: 30px;
+    height: 25px;
+}
+.bar {
+    display: block;
+    width: 100%;
+    height: 3px;
+    background-color: var(--accent);
+    transition: all 0.3s ease-in-out;
+}
+/* TRANSICIÓN DE BARRAS (Hamburguesa a X) */
+.menu-toggle.active .bar:nth-child(2) { opacity: 0; }
+.menu-toggle.active .bar:nth-child(1) { transform: translateY(11px) rotate(45deg); }
+.menu-toggle.active .bar:nth-child(3) { transform: translateY(-11px) rotate(-45deg); }
+
+
+/* --- Estilos Generales de Contenido --- */
+.page-content {
+    padding-top: 8rem; 
+    padding-bottom: 5rem;
+    min-height: 100vh;
+}
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 3rem;
+    /* Fondo oscuro semi-transparente para contrastar con el contenido */
+    background: rgba(17, 3, 3, 0.85); 
+    border: 1px solid rgba(199, 0, 0, 0.2);
+    box-shadow: 0 0 40px rgba(0,0,0, 0.9);
+    backdrop-filter: blur(4px);
+    color: var(--text-main); /* Asegura que el texto sea CLARO */
+}
+.section-title {
+    font-family: var(--font-heading);
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 3rem;
+    color: var(--accent); /* Rojo brillante para el título principal */
+    /* Resplandor aumentado para visibilidad */
+    text-shadow: 0 0 15px var(--accent); 
+}
+
+/* --- Estilos para la sección de Inicio y Sobre Nosotros (Two-Column) --- */
+.section-dark { padding: 5rem 10%; position: relative; z-index: 1; }
+.intro-container {
+    padding: 4rem; display: grid; grid-template-columns: 2fr 1fr; gap: 3rem; align-items: center;
+}
+.section-title-small {
+    font-family: var(--font-heading); font-size: 2rem; color: var(--primary); margin-bottom: 1.5rem; border-bottom: 2px solid var(--accent); display: inline-block; padding-bottom: 5px; text-shadow: 0 0 5px rgba(199, 0, 0, 0.4);
+}
+.intro-text p { margin-bottom: 1rem; font-size: 1.1rem; }
+.intro-img {
+    width: 100%; height: auto; display: block; border: 3px solid var(--accent); box-shadow: 0 0 25px rgba(255, 26, 26, 0.5); transition: transform 0.3s;
+}
+.intro-img:hover { transform: scale(1.05); }
+
+/* --- Estilos de la página EQUIPO DE TRABAJO --- */
+.team-intro {
+    text-align: center;
+    margin-bottom: 4rem;
+    font-size: 1.15rem;
+    color: var(--text-main);
+}
+.team-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Dos columnas */
+    gap: 3rem;
+}
+.team-member {
+    background: var(--bg-panel);
+    border: 1px solid var(--primary);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transition: all 0.5s ease-in-out;
+    position: relative;
+}
+.team-member:hover {
+    transform: translateY(-15px);
+    box-shadow: 0 20px 40px rgba(199, 0, 0, 0.5); 
+    border-color: var(--accent);
+}
+.member-image-box {
+    overflow: hidden;
+    height: 300px;
+}
+.member-photo {
+    width: 100%;
+    height: 100%;
+    /* ¡CAMBIO CLAVE! Mantiene la imagen completa sin recortar */
+    object-fit: contain;
+    transition: transform 0.6s ease;
+}
+.team-member:hover .member-photo {
+    transform: scale(1.1);
+}
+.member-info {
+    padding: 2rem;
+    text-align: center;
+}
+.member-info h3 {
+    font-family: var(--font-heading);
+    color: var(--accent);
+    font-size: 1.6rem;
+    margin-bottom: 0.5rem;
+}
+.member-role {
+    display: block;
+    color: var(--primary);
+    font-weight: 700;
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+}
+.member-info p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    margin-bottom: 1rem;
+}
+.quote {
+    font-style: italic;
+    color: var(--text-main);
+    border-top: 1px dashed var(--primary);
+    padding-top: 10px;
+    margin-top: 15px;
+}
+
+/* --- Estilos de la página AUDIENCIA --- */
+.audience-grid-split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-top: 2rem;
+}
+.audience-grid-split .full-width-card {
+    grid-column: 1 / -1; 
+}
+
+/* Estilos para las tarjetas de datos (Audience y Sobre Nosotros) */
+.data-card {
+    background: var(--bg-dark);
+    padding: 1.5rem;
+    border-left: 5px solid var(--primary);
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
+}
+.data-card h3 {
+    font-size: 1.2rem;
+    color: var(--primary);
+    margin-bottom: 0.8rem;
+}
+.data-card p, .data-card ul {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+}
+.data-card ul {
+    list-style: none;
+    padding-left: 0;
+}
+.data-card ul li:before {
+    content: "⚡"; /* Icono de trueno */
+    color: var(--accent);
+    margin-right: 5px;
+}
+
+/* --- Estilos de Contacto --- */
+.contact-simplified { max-width: 1000px; text-align: center; }
+.contact-intro-text { 
+    font-size: 1.15rem; 
+    /* AJUSTE DE ESPACIADO: Separación entre texto intro y iconos */
+    margin-bottom: 4rem; 
+    color: var(--text-main); 
+}
+.social-icons-grid {
+    display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.5rem; max-width: 500px; margin: 0 auto;
+    /* AJUSTE DE ESPACIADO: Separación entre iconos y el encabezado de servicios */
+    margin-bottom: 4rem; 
+}
+.social-icon {
+    width: 60px; height: 60px; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; color: white; text-decoration: none; border: 2px solid rgba(255, 255, 255, 0.2); box-shadow: 0 0 5px rgba(0, 0, 0, 0.5); transition: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+/* Estilos Específicos para Redes Sociales */
+.social-icon.tiktok:hover { background: #000; border-color: var(--accent); color: var(--accent); box-shadow: 0 0 20px var(--accent); }
+.social-icon.facebook:hover { background: #3b5998; border-color: #3b5998; }
+.social-icon.instagram:hover { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); border-color: #dc2743; }
+.social-icon.youtube:hover { background: #ff0000; border-color: #ff0000; }
+.social-icon.kick:hover { background: #50fb00; border-color: #50fb00; color: #000; }
+
+
+/* --- Estilos para la Sección de Email (Tarjetas de Contacto) --- */
+.contact-heading {
+    font-family: var(--font-heading);
+    color: var(--primary);
+    /* AJUSTE DE ESPACIADO: Más espacio entre secciones */
+    margin-top: 5rem; 
+    /* AJUSTE DE ESPACIADO: Más espacio entre encabezado y texto intro */
+    margin-bottom: 3rem; 
+    font-size: 1.8rem;
+    text-shadow: 0 0 10px rgba(199, 0, 0, 0.4);
+}
+.email-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    text-align: left;
+}
+.email-card {
+    background: var(--bg-panel);
+    padding: 1.5rem;
+    border: 1px solid var(--primary);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+.email-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(199, 0, 0, 0.5);
+    border-color: var(--accent);
+}
+.email-card h4 {
+    color: var(--accent);
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+    font-family: var(--font-heading);
+}
+.email-card h4 i {
+    margin-right: 10px;
+    color: var(--primary);
+}
+.email-card p {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    /* AJUSTE FINAL: Más espacio entre texto descriptivo y correo */
+    margin-bottom: 1.5rem; 
+    height: 40px; 
+}
+.email-link {
+    /* AJUSTE CLAVE PARA CORREOS LARGOS */
+    display: inline-block; 
+    font-size: 0.85rem; 
+    white-space: nowrap; 
+    overflow: hidden; 
+    text-overflow: ellipsis; 
+    max-width: 100%; 
+    
+    color: var(--text-main);
+    text-decoration: none;
+    font-weight: 700;
+    border-bottom: 2px solid var(--primary); 
+    padding-bottom: 2px;
+    margin-top: 1rem; 
+    transition: all 0.3s;
+}
+.email-link:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+}
+
+
+/* --- Estilo para la capa de transición (Fade) --- */
+.page-transition {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--bg-dark); 
+    opacity: 0;
+    visibility: hidden;
+    z-index: 9999;
+    transition: opacity 0.5s ease-in-out, visibility 0.5s ease-in-out;
+}
+.page-transition.is-active {
+    opacity: 1;
+    visibility: visible;
+}
+
+
+/* --- Media Queries (Responsividad) --- */
+
+@media (max-width: 900px) {
+    /* Menú móvil */
+    .nav-menu {
+        position: fixed;
+        top: 60px; 
+        left: 0;
+        width: 100%;
+        height: 0; 
+        background: rgba(5, 0, 0, 0.98);
+        flex-direction: column;
+        align-items: center;
+        overflow: hidden;
+        transition: height 0.3s ease-in-out;
+        padding: 0;
+    }
+
+    .nav-menu.active {
+        height: calc(100vh - 60px); 
+        padding: 1rem 0;
+    }
+    
+    .nav-menu li {
+        margin: 1rem 0;
+        opacity: 0;
+        transition: opacity 0.3s ease-in-out;
+    }
+
+    .nav-menu.active li {
+        opacity: 1;
+    }
+    
+    .nav-link {
+        margin: 0;
+        padding: 0.8rem 0;
+        display: block;
+        width: 100%;
+        text-align: center;
+    }
+    
+    .menu-toggle {
+        display: flex; /* Muestra el botón de hamburguesa */
+    }
+
+    /* Contenido general */
+    .container {
+        padding: 1.5rem;
+    }
+    .section-title {
+        font-size: 2rem;
+    }
+    
+    /* Equipo y Contenido Intro */
+    .team-grid {
+        grid-template-columns: 1fr; 
+    }
+    .intro-container {
+        grid-template-columns: 1fr;
+        padding: 1.5rem;
+    }
+    .intro-visual {
+        order: -1; 
+        margin-bottom: 1.5rem;
+    }
+    .audience-grid-split {
+        grid-template-columns: 1fr;
+    }
+    
+    /* Contacto */
+    .social-icons-grid {
+        grid-template-columns: repeat(auto-fit, minmax(60px, 1fr)); 
+        gap: 1rem;
+    }
+    .email-cards-grid {
+        grid-template-columns: 1fr;
+    }
+}
+/* --- ESTILO PARA EL COPYRIGHT (MARCA DE AGUA) --- */
+.footer-copy {
+    text-align: center;
+    padding: 1rem;
+    font-size: 0.75rem; /* Muy pequeño */
+    font-weight: 300;
+    color: var(--text-muted); /* Color gris/ceniza suave */
+    background: transparent;
+    z-index: 10; /* Asegura que esté sobre el fondo de estrellas */
+    
+    /* Efecto de 'marca de agua' discreta */
+    opacity: 0.6; 
+}
